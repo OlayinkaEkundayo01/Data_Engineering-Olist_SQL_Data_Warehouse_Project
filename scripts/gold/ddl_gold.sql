@@ -139,7 +139,8 @@ SELECT
     CAST(r.order_delivered_customer_date AS DATE)  AS customer_delivery_date,
     r.order_status                                 AS status,
     o.price,
-    o.freight_value
+    o.freight_value,
+    o.price + o.freight_value AS total_item_value
 FROM silver.erp_order_items o
 LEFT JOIN silver.erp_orders r
     ON o.order_id = r.order_id
@@ -150,7 +151,7 @@ LEFT JOIN gold.dim_customers dc
 LEFT JOIN gold.dim_products p
     ON o.product_id = p.product_id
 LEFT JOIN gold.dim_sellers s
-    ON o.seller_id = s.seller_id;
+    ON o.seller_id = s.seller_id;;
 
 =================================================================
 -- Create fact: gold.fact_payments
