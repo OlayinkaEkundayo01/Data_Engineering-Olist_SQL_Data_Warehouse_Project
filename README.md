@@ -15,8 +15,7 @@ An end-to-end data warehouse built on the Olist Brazilian e-commerce dataset usi
 7. [Data Quality Checks](#data-quality-checks)
 8. [Sample Analysis](#sample-analysis)
 9. [Repository Structure and How to Run](#repository-structure-and-how-to-run)
-10. [Limitations and Next Steps](#limitations-and-next-steps)
-11. [Author](#author)
+10. [Author](#author)
 
 ---
 
@@ -274,12 +273,7 @@ EXEC silver.load_silver;
 
 ---
 
-## Limitations and Next Steps
 
-- Gold objects are **views**, so surrogate keys generated with `ROW_NUMBER()` are recalculated on every query. They are stable for a one-time load, but an incremental load would need stored dimension tables with fixed keys.
-- The dataset covers under two years, so seasonality can be observed but not proven to be a stable cycle.
-- Prices and freight are in Brazilian reais (BRL).
-- Planned: a Power BI dashboard on top of the gold layer, a monthly seasonality analysis, delivery-time and late-delivery KPIs, and an order-level fact that combines payments and reviews.
 
 ---
 
