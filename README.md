@@ -21,7 +21,6 @@ An end-to-end data warehouse built on the Olist Brazilian e-commerce dataset usi
 
 ## Business Problem
 
-> This is a fictional scenario built around a public dataset.
 
 Olist is a Brazilian online marketplace. Its data is held in two separate systems:
 
@@ -78,9 +77,7 @@ The integration model shows how the two systems connect. The CRM and ERP sides m
 | `crm_order_reviews` to `erp_orders` | `order_id` |
 | `crm_customers` / `erp_sellers` to `crm_geolocation` | zip code prefix |
 
-> Add your diagram here: `docs/integration_model.png`
 
----
 
 ## Layer Details
 
@@ -137,9 +134,7 @@ Surrogate keys (`customer_key`, `product_key`, `seller_key`, `geolocation_key`) 
 
 Each fact connects to the dimensions through surrogate keys. `order_id` is kept on each fact as a degenerate dimension.
 
-### Star schema
 
-> Add your ERD here: `docs/star_schema.png`
 
 ---
 
